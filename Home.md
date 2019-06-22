@@ -40,6 +40,7 @@ ObliVM      | GC | 2 | Y | Y | N | - | N
 TinyGarble  | GC | 2 | N | Y | N | - | N
 Wysteria    | MC | 2+| Y | Y | N | N | N
 ABY     | GC, MC | 2 | Y | Y | N | - | N
+MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P
 SCALE-MAMBA | Hybrid | 2+ | Y | Y | Y | Y | N
 Sharemind   | Hybrid | 3 | Y | Y | N | N | Y
 PICCO       | Hybrid | 3+ | Y | Y | N | N | N
@@ -61,6 +62,7 @@ ObliVM      | N | N | Y | N | Y | 2/2016
 TinyGarble  | N | N | P | N | P | 10/2018
 Wysteria    | P | N | Y | P | Y | 10/2014
 ABY         | Y | N | Y | Y | Y | 5/2019*
+MP-SPDZ	    | N | Y | Y | Y | Y | 6/2019*
 SCALE-MAMBA | Y | Y | Y | P | Y | 1/2019* 
 Sharemind   | Y | Y | Y | Y | P | 3/2019*
 PICCO       | Y | N | P | N | Y | 10/2017 
@@ -83,6 +85,7 @@ ObliVM      | N | Y | Y | Y | P | Y | P |
 TinyGarble  | - | - | - | - | - | - | - |
 Wysteria    | Y | Y | N | N | P | - | Y |
 ABY         | P | Y | N | P | Y | N | Y |
+MP-SPDZ	    | Y | Y | Y | Y | Y | N | Y |
 SCALE-MAMBA | N | Y | P | Y | Y | N | P |
 Sharemind   | Y | Y | N | Y | Y | Y | Y |
 PICCO       | P | Y | Y | P | Y | Y | Y |
@@ -100,6 +103,7 @@ ObliVM      | Y | Y | Y | Y | Y | Y | Y
 TinyGarble  | - | - | - | - | - | - | - 
 Wysteria    | N | Y | Y | Y | P | N | N
 ABY         | Y | Y | Y | Y | N | N | N 
+MP-SPDZ	    | Y | Y | Y | Y | Y | Y | Y
 SCALE-MAMBA | N | Y | Y | Y | Y | Y | Y  
 Sharemind   | Y | Y | Y | Y | Y | Y | Y 
 PICCO       | Y | Y | Y | Y | Y | Y | Y 
@@ -117,6 +121,7 @@ ObliVM      | Y | Y | ORAM
 TinyGarble  | - | - | -
 Wysteria    | Y | N | N 
 ABY         | Y | P | N
+MP-SPDZ	    | Y | Y | Mux, ORAM
 SCALE-MAMBA | Y | Y | ORAM
 Sharemind   | Y | Y | N
 PICCO       | Y | Y | Mux
@@ -137,6 +142,7 @@ ObliVM      | Java     | Y | Y | N | N
 TinyGarble  | C/C++    | Y | N | Y: Verilog | N
 Wysteria    | OCaml    | - | Y | N | N
 ABY         | C++      | Y | N | N | Y
+MP-SPDZ	    | Python, C++ | Y | Y | N | N
 SCALE-MAMBA | Python, C++ | - | Y | N | N
 Sharemind   | C/C++    | - | Y | N | N 
 PICCO       | C/C++    | - | N | Y: C | N
@@ -156,6 +162,7 @@ ObliVM      | N | Y | Y | N | Y | N | N
 TinyGarble  | N | Y | Y | - | - | - | - 
 Wysteria    | N | Y | - | N | N | - | P
 ABY         | Y | Y | N | Y | Y | Y | Y 
+MP-SPDZ	    | Y | Y | N | P | Y | P | Y
 SCALE-MAMBA | Y | N | - | Y | Y | P | Y 
 Sharemind   | Y | N | - | Y | Y | Y | Y
 PICCO       | Y | N | - | N | Y | Y | Y
