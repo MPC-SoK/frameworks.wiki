@@ -5,6 +5,7 @@ Welcome! This wiki is a research artifact that accompanies the paper [SoK: Gener
 - [[JIFF|JIFF]]
 - [[CBMC-GC|CBMC-GC]]
 - [[ABY|ABY]]
+- MP-SPDZ
 - [[EMP-toolkit|EMP toolkit]]
 - [[Sharemind|Sharemind]]
 - [[Obliv-C|Obliv-C]]
