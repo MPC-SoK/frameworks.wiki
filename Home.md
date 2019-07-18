@@ -68,7 +68,7 @@ SCALE-MAMBA | Y | Y | Y | P | Y | 1/2019*
 Sharemind   | Y | Y | Y | Y | P | 3/2019*
 PICCO       | Y | N | P | N | Y | 10/2017 
 Frigate     | Y | N | Y | N | Y | 5/2016
-CBMC-GC     | P | N | Y | N | Y | 5/2017
+CBMC-GC     | P | N | Y | N | Y | 4/2018
 
 ## Functionality
 We tested functionality through our sample programs. Anything not in the sample programs is based on the author's claims. Will demote things to partial support if people try it and find it lacking (ie floating point operations).
