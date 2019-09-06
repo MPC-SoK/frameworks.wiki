@@ -52,11 +52,11 @@ There are several frameworks that we wish to add to the repository. We'll record
 
 | | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec
 |---|---|---|---|---|---|---|---
-ABY^3 | GC,MC | 3 | Y | Y | Y | N | N 
-EzPC | GC,MC | 2 | Y | Y | N | - | N
+[ABY^3](https://eprint.iacr.org/2018/403.pdf) | GC,MC | 3 | Y | Y | Y | N | N 
+EzPC | Hybrid | 2 | | Y | N | - | N
+[HyCC](https://gitlab.com/securityengineering/HyCC) | Hybrid (GC,MC) | 2 | | Y | N | - | N
 MPyC | | 1+ | Y | Y | N | N | |
 FRESCO | |
-HyCC | |
 
 ##  Documentation
 Example code is code that demonstrates end-to-end execution of a computation. Partial support means we needed additional files or tools to run examples.
