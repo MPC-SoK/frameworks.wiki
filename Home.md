@@ -46,8 +46,17 @@ SCALE-MAMBA | Hybrid | 2+ | Y | Y | Y | Y | N
 Sharemind   | Hybrid | 3 | Y | Y | N | N | Y
 PICCO       | Hybrid | 3+ | Y | Y | N | N | N
 Frigate     | - | 2+ | N | - | - | - | -
-CBMC-GC     | - | 2+ | N | - | - | - | -
+CBMC-GC     | - | 2+ | N | - | - | - | -|
 
+There are several frameworks that we wish to add to the repository. We'll record some basic features here. We encourage anyone with knowledge of these tools to consider submitting a pull request with sample programs and other tables to this repository.
+
+| | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec
+|---|---|---|---|---|---|---|---
+ABY^3 | GC,MC | 3 | Y | Y | Y | N | N 
+EzPC | GC,MC | 2 | Y | Y | N | - | N
+MPyC | | 1+ | Y | Y | N | N | |
+FRESCO | |
+HyCC | |
 
 ##  Documentation
 Example code is code that demonstrates end-to-end execution of a computation. Partial support means we needed additional files or tools to run examples.
