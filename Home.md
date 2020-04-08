@@ -41,14 +41,17 @@ ObliVM      | GC | 2 | Y | Y | N | - | N
 TinyGarble  | GC | 2 | N | Y | N | - | N
 Wysteria    | MC | 2+| Y | Y | N | N | N
 ABY     | GC, MC | 2 | Y | Y | N | - | N
-MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P
 SCALE-MAMBA | Hybrid | 2+ | Y | Y | Y | Y | N
 Sharemind   | Hybrid | 3 | Y | Y | N | N | Y
 PICCO       | Hybrid | 3+ | Y | Y | N | N | N
 Frigate     | - | 2+ | N | - | - | - | -
 CBMC-GC     | - | 2+ | N | - | - | - | -|
+|---|---|---|---|---|---|---|---
+MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P
 
 There are several frameworks that we wish to add to the repository. We'll record some basic features here. We encourage anyone with knowledge of these tools to consider submitting a pull request with sample programs and other tables to this repository.
+
+I've started adding some of these---check out the branches on the main repo to see how far I've gotten. JIFF is added to the codebase but not to these tables.
 
 | | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec
 |---|---|---|---|---|---|---|---
@@ -57,6 +60,8 @@ EzPC | Hybrid | 2 | | Y | N | - | N
 [HyCC](https://gitlab.com/securityengineering/HyCC) | Hybrid (GC,MC) | 2 | | Y | N | - | N
 MPyC | | 1+ | Y | Y | N | N | |
 FRESCO | |
+[swanky](https://github.com/GaloisInc/swanky) | |
+JIFF | |
 
 ##  Documentation
 Example code is code that demonstrates end-to-end execution of a computation. Partial support means we needed additional files or tools to run examples.
@@ -72,12 +77,15 @@ ObliVM      | N | N | Y | N | Y | 2/2016
 TinyGarble  | N | N | P | N | P | 10/2018
 Wysteria    | P | N | Y | P | Y | 10/2014
 ABY         | Y | N | Y | Y | Y | 5/2019*
-MP-SPDZ	    | N | Y | Y | Y | Y | 6/2019*
-SCALE-MAMBA | Y | Y | Y | P | Y | 1/2019* 
+SCALE-MAMBA | Y | Y | Y | P | Y | 2/2020* 
 Sharemind   | Y | Y | Y | Y | P | 3/2019*
 PICCO       | Y | N | P | N | Y | 10/2017 
 Frigate     | Y | N | Y | N | Y | 5/2016
 CBMC-GC     | P | N | Y | N | Y | 4/2018
+|---|---|---|---|---|---|---|
+MP-SPDZ	    | N | Y | Y | Y | Y | 6/2019*
+ABY^3       | P | N | Y | Y | Y | 1/2020*
+
 
 ## Functionality
 We tested functionality through our sample programs. Anything not in the sample programs is based on the author's claims. Will demote things to partial support if people try it and find it lacking (ie floating point operations).
@@ -87,7 +95,7 @@ Most partial support is explained for individual frameworks in Section VI of the
 - We tried implementing floating points in PICCO and found the operations supported are limited.
 - We couldn't run TinyGarble programs because they require closed-source tools.
 
-| | Boolean |Fixed int | Arbitrary int | Float | Array |Dynamic array | Struct |
+| | Boolean |Fixed int | Arbitrary int | Fix/Float | Array |Dynamic array | Struct |
 |---|---|---|---|---|---|---|---|
 EMP-toolkit | Y | Y | Y | Y | Y | Y | Y |
 Obliv-C     | Y | Y | N | Y | Y | Y | Y |
@@ -95,12 +103,14 @@ ObliVM      | N | Y | Y | Y | P | Y | P |
 TinyGarble  | - | - | - | - | - | - | - |
 Wysteria    | Y | Y | N | N | P | - | Y |
 ABY         | P | Y | N | P | Y | N | Y |
-MP-SPDZ	    | Y | Y | Y | Y | Y | N | Y |
 SCALE-MAMBA | N | Y | P | Y | Y | N | P |
 Sharemind   | Y | Y | N | Y | Y | Y | Y |
 PICCO       | P | Y | Y | P | Y | Y | Y |
 Frigate     | N | Y | Y | N | Y | N | Y |
 CBMC-GC     | Y | Y | N | P | Y | N | Y |
+|---|---|---|---|---|---|---|---|
+MP-SPDZ	    | Y | Y | Y | Y | Y | N | Y |
+ABY^3       |   | Y | N?| Y | Y |   |   |
 
 ### Operators
 We've only tested these on integers.
