@@ -6,6 +6,7 @@ Welcome! This wiki is a research artifact that accompanies the paper [SoK: Gener
 - [[CBMC-GC|CBMC-GC]]
 - [[ABY|ABY]]
 - MP-SPDZ
+- [[MPyC|MPyC]]
 - [[EMP-toolkit|EMP toolkit]]
 - [[Sharemind|Sharemind]]
 - [[Obliv-C|Obliv-C]]
@@ -48,6 +49,7 @@ Frigate     | - | 2+ | N | - | - | - | -
 CBMC-GC     | - | 2+ | N | - | - | - | -|
 |---|---|---|---|---|---|---|---
 MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P
+MPyC        | MC | 1+ | Y | Y | N | N | P |
 
 There are several frameworks that we wish to add to the repository. We'll record some basic features here. We encourage anyone with knowledge of these tools to consider submitting a pull request with sample programs and other tables to this repository.
 
@@ -58,7 +60,6 @@ I've started adding some of these---check out the branches on the main repo to s
 [ABY^3](https://eprint.iacr.org/2018/403.pdf) | GC,MC | 3 | Y | Y | Y | N | N 
 EzPC | Hybrid | 2 | | Y | N | - | N
 [HyCC](https://gitlab.com/securityengineering/HyCC) | Hybrid (GC,MC) | 2 | | Y | N | - | N
-MPyC | | 1+ | Y | Y | N | N | |
 FRESCO | |
 [swanky](https://github.com/GaloisInc/swanky) | |
 JIFF | |
@@ -71,20 +72,21 @@ An asterisk by last major update means that the framework is actively developed 
 
 | | Language docs | Online support | Example code | Example docs | Open Source | Last major update|
 |---|---|---|---|---|---|---|
-EMP-toolkit | N | N | Y | N | Y | 5/2019*
+EMP-toolkit | N | N | Y | N | Y | 5/2019\*
 Obliv-C     | Y | N | Y | P | Y | 2/2019
 ObliVM      | N | N | Y | N | Y | 2/2016
 TinyGarble  | N | N | P | N | P | 10/2018
 Wysteria    | P | N | Y | P | Y | 10/2014
-ABY         | Y | N | Y | Y | Y | 5/2019*
-SCALE-MAMBA | Y | Y | Y | P | Y | 2/2020* 
-Sharemind   | Y | Y | Y | Y | P | 3/2019*
+ABY         | Y | N | Y | Y | Y | 5/2019\*
+SCALE-MAMBA | Y | Y | Y | P | Y | 2/2020\* 
+Sharemind   | Y | Y | Y | Y | P | 3/2019\*
 PICCO       | Y | N | P | N | Y | 10/2017 
 Frigate     | Y | N | Y | N | Y | 5/2016
 CBMC-GC     | P | N | Y | N | Y | 4/2018
 |---|---|---|---|---|---|---|
-MP-SPDZ	    | N | Y | Y | Y | Y | 6/2019*
-ABY^3       | P | N | Y | Y | Y | 1/2020*
+MP-SPDZ	    | N | Y | Y | Y | Y | 6/2019\*
+ABY^3       | P | N | Y | Y | Y | 1/2020\*
+MPyC        | Y | N | Y | Y | Y | 1/2020\*
 
 
 ## Functionality
@@ -94,6 +96,7 @@ We tested functionality through our sample programs. Anything not in the sample 
 Most partial support is explained for individual frameworks in Section VI of the paper. Updates will be recorded here.
 - We tried implementing floating points in PICCO and found the operations supported are limited.
 - We couldn't run TinyGarble programs because they require closed-source tools.
+- Frameworks that don't explicitly support a Boolean type typically put comparison results into an integer.
 
 | | Boolean |Fixed int | Arbitrary int | Fix/Float | Array |Dynamic array | Struct |
 |---|---|---|---|---|---|---|---|
@@ -111,24 +114,28 @@ CBMC-GC     | Y | Y | N | P | Y | N | Y |
 |---|---|---|---|---|---|---|---|
 MP-SPDZ	    | Y | Y | Y | Y | Y | N | Y |
 ABY^3       |   | Y | N?| Y | Y |   |   |
+MPyC        | Y | Y | Y | Y | Y |   |   |
 
 ### Operators
 We've only tested these on integers.
 
 | | Logical | Comparisons | Addition | Multiplication | Division | Bit-shift | Bitwise | 
 |---        |---|---|---|---|---|---|---|
-EMP-toolkit | Y | Y | Y | Y | Y | Y | Y 
-Obliv-C     | Y | Y | Y | Y | Y | Y | Y 
-ObliVM      | Y | Y | Y | Y | Y | Y | Y 
+EMP-toolkit | Y | Y | Y | Y | Y | Y | Y |
+Obliv-C     | Y | Y | Y | Y | Y | Y | Y |
+ObliVM      | Y | Y | Y | Y | Y | Y | Y |
 TinyGarble  | - | - | - | - | - | - | - 
-Wysteria    | N | Y | Y | Y | P | N | N
-ABY         | Y | Y | Y | Y | N | N | N 
-MP-SPDZ	    | Y | Y | Y | Y | Y | Y | Y
-SCALE-MAMBA | N | Y | Y | Y | Y | Y | Y  
-Sharemind   | Y | Y | Y | Y | Y | Y | Y 
-PICCO       | Y | Y | Y | Y | Y | Y | Y 
-Frigate     | N | Y | Y | Y | Y | Y | Y 
-CBMC-GC     | Y | Y | Y | Y | Y | Y | Y 
+Wysteria    | N | Y | Y | Y | P | N | N |
+ABY         | Y | Y | Y | Y | N | N | N |
+SCALE-MAMBA | N | Y | Y | Y | Y | Y | Y |
+Sharemind   | Y | Y | Y | Y | Y | Y | Y |
+PICCO       | Y | Y | Y | Y | Y | Y | Y |
+Frigate     | N | Y | Y | Y | Y | Y | Y |
+CBMC-GC     | Y | Y | Y | Y | Y | Y | Y |
+|---        |---|---|---|---|---|---|---
+MP-SPDZ	    | Y | Y | Y | Y | Y | Y | Y |
+MPyC        | Y | Y | Y | Y | Y | Y | Y |
+
 
 ### Grammar
 Arrays can be accessed either with a public index ("array access") or a private one. Private index can be implemented natively as a linear-time multiplexer (mux), natively with ORAM (ORAM), or using an ORAM library (lib).
@@ -141,12 +148,15 @@ ObliVM      | Y | Y | ORAM
 TinyGarble  | - | - | -
 Wysteria    | Y | N | N 
 ABY         | Y | P | N
-MP-SPDZ	    | Y | Y | Mux, ORAM
 SCALE-MAMBA | Y | Y | ORAM
 Sharemind   | Y | Y | N
 PICCO       | Y | Y | Mux
 Frigate     | Y | Y | Mux
 CBMC-GC     | Y | Y | Mux
+|---|---|---|---
+MP-SPDZ	    | Y | Y | Mux, ORAM
+MPyC        | Y | Y | 
+
 
 ## Architecture and Implementation
 These things probably won't change.
@@ -162,12 +172,15 @@ ObliVM      | Java     | Y | Y | N | N
 TinyGarble  | C/C++    | Y | N | Y: Verilog | N
 Wysteria    | OCaml    | - | Y | N | N
 ABY         | C++      | Y | N | N | Y
-MP-SPDZ	    | Python, C++ | Y | Y | N | N
 SCALE-MAMBA | Python, C++ | - | Y | N | N
 Sharemind   | C/C++    | - | Y | N | N 
 PICCO       | C/C++    | - | N | Y: C | N
 Frigate     | C++      | - | Y | N | N
 CBMC-GC     | C++      | - | N | Y: C | N
+|---|---|---|---|---|---|
+MP-SPDZ	    | Python, C++ | Y | Y | N | N
+MPyC        | Python   | - | N | N | Y
+
 
 ### Representation and I/O
 Data representation is typically either arithmetic (e.g. shares over a field) or Boolean. Garbled circuit implementations can run on-the-fly (OTF): that is, start execution before the circuit is fully generated.
@@ -182,9 +195,12 @@ ObliVM      | N | Y | Y | N | Y | N | N
 TinyGarble  | N | Y | Y | - | - | - | - 
 Wysteria    | N | Y | - | N | N | - | P
 ABY         | Y | Y | N | Y | Y | Y | Y 
-MP-SPDZ	    | Y | Y | N | P | Y | P | Y
 SCALE-MAMBA | Y | N | - | Y | Y | P | Y 
 Sharemind   | Y | N | - | Y | Y | Y | Y
 PICCO       | Y | N | - | N | Y | Y | Y
 Frigate     | N | Y | N | - | Y | Y | P
 CBMC-GC     | N | Y | N | - | Y | Y | P
+|---|---|---|---|---|---|---|---
+MP-SPDZ	    | Y | Y | N | P | Y | P | Y
+MPyC        | Y | N | - | Y | Y | Y | Y
+
