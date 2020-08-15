@@ -29,7 +29,7 @@ The executable will be in `build/bin`. If you make changes, you can simply run
 $ make my_test_name 
 ```
 ---
-Arbitrary length integers are an option! You can input large values as strings, but there isn't a matching way to output. You can output bit-by-bit using a binary array.  The library provides handy tools for converting a binary string to a decimal string (see bin_to_dec in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/stable/emp-tool/utils/utils.hpp))
+Arbitrary length integers are an option! You can input large values as strings, but there isn't a matching way to output. You can output bit-by-bit using a binary array.  The library provides handy tools for converting a binary string to a decimal string (see bin_to_dec in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/utils/utils.hpp))
 
 ---
 We found two user-caused correctness issue. (1) the `reveal` function requires both parties to run it in order to complete. 
@@ -112,7 +112,7 @@ Our programming paradigms for this vary from the samples given. The examples are
 7. run as usual
 
 ### Circuit format
-The circuit format is described in [circuit_file.h](https://github.com/emp-toolkit/emp-tool/blob/stable/emp-tool/circuits/circuit_file.h).
+The circuit format is described in [circuit_file.h](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/circuits/circuit_file.h).
 
 The format is:
 ```
@@ -184,7 +184,7 @@ So that all the input wires are declared before any other wires are created.
 
 Note also that the circuit format does not attribute wires to different owners, the circuit simply has input wires.  Thus when you generate the circuit using sh2pc, it does not matter if you assign the wires to ALICE or BOB.  When you execute the circuit using agmpc, you simply see a number of sequential wires, and you can assign them bits from any of the parties.
 
-At the end of circuit execution in agmpc, only player one gets the output bits.  The ag2pc and agmpc libraries do not do any implicit input/output formatting, inputs and outputs are bits only, and you must format them yourself.  The function bin_to_dec in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/stable/emp-tool/utils/utils.hpp) is useful for converting strings of bits to strings in decimal notation.
+At the end of circuit execution in agmpc, only player one gets the output bits.  The ag2pc and agmpc libraries do not do any implicit input/output formatting, inputs and outputs are bits only, and you must format them yourself.  The function bin_to_dec in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/utils/utils.hpp) is useful for converting strings of bits to strings in decimal notation.
 
 ## Links
 [global scale paper](https://eprint.iacr.org/2017/189.pdf) - describes protocol + evaluates library  
