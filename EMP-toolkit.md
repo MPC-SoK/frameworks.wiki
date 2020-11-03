@@ -109,10 +109,10 @@ Our programming paradigms for this vary from the samples given. The examples are
 4. move `output.txt` to `/usr/local/include/emp-tool/circuit/files/`
 5. write boilerplate code in ag2pc format 
 6. compile with ag2pc
-7. run as usual
+7. run generated binary
 
 ### Circuit format
-The circuit format is described in [circuit_file.h](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/circuits/circuit_file.h).
+EMP-toolkit supports two circuits formats: Bristol Format and Bristol Fashion. They are described in [Nigel Smart's MPC documentation](https://homes.esat.kuleuven.be/~nsmart/MPC/); the EMP implementation lives in [circuit_file.h](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/circuits/circuit_file.h).
 
 The format is:
 ```
@@ -152,7 +152,11 @@ const static char *IP[] = {""
 
 If you want to increase the number of parties, you need to manually increase the length of the array of IP addresses in [cmpc_config.h](https://github.com/emp-toolkit/emp-agmpc/blob/master/emp-agmpc/cmpc_config.h).
 
-###Generating circuits ag2pc and agmpc
+### Generating circuits ag2pc and agmpc
+
+TL;DR
+- Declare all inputs before executing any operations
+- Declare all of ALICE's inputs first, then all of BOB's
 
 ag2pc and agmpc can only execute circuits, so the recommended workflow is to generate a circuit using sh2pc, then execute it with ag2pc or agmpc.  When outputting these circuits, it is important to declare all inputs first.  The ag2pc and agmpc libraries implicitly assume the first wires are the input wires.
 
@@ -182,9 +186,10 @@ for( int i=0; i<n; i++ ){
 ```
 So that all the input wires are declared before any other wires are created.
 
-Note also that the circuit format does not attribute wires to different owners, the circuit simply has input wires.  Thus when you generate the circuit using sh2pc, it does not matter if you assign the wires to ALICE or BOB.  When you execute the circuit using agmpc, you simply see a number of sequential wires, and you can assign them bits from any of the parties.
+The circuit format does not attribute wires to different owners, it simply has input wires.  When you generate the circuit using `sh2pc`, it does not matter if you assign the wires to ALICE or BOB.  When you execute the circuit using agmpc, you simply see a number of sequential wires, and you can assign them bits from any of the parties.
+The easiest way to make this work correctly is to declare all your ALICE variables before any of your BOB variables in the sh2pc circuit description, then fill in your ag2pc input vector from index 0 for both players.
 
-At the end of circuit execution in agmpc, only player one gets the output bits.  The ag2pc and agmpc libraries do not do any implicit input/output formatting, inputs and outputs are bits only, and you must format them yourself.  The function bin_to_dec in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/utils/utils.hpp) is useful for converting strings of bits to strings in decimal notation.
+At the end of circuit execution in agmpc, only player one gets the output bits (ag2pc now supports output to both parties). The ag2pc and agmpc libraries do not do any implicit input/output formatting: I/O are passed as bit arrays and you must format them yourself. The function `bin_to_dec` in [utils.hpp](https://github.com/emp-toolkit/emp-tool/blob/master/emp-tool/utils/utils.hpp) is useful for converting strings of bits to strings in decimal notation.
 
 ## Links
 [global scale paper](https://eprint.iacr.org/2017/189.pdf) - describes protocol + evaluates library  
