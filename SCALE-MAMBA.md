@@ -3,6 +3,9 @@ SCALE-MAMBA is a framework for true multi-party computation. It is secure in a m
 
 MAMBA is the front end. It compiles a Python-ish language to a bytecode representation. The bytecodes are fully specified in the documentation (see below). SCALE executes the secure protocol on bytecodes. It uses three distinct types of pre-processing data to execute the secure protocol.
 
+### New evaluation criteria
+Threshold: SCALE-MAMBA can represent data with multiple types of threshold sharing, including Shamir sharing, replicated secret sharing, or via a Monotone Span Programme (MSP), which I think is represented using a linear secret sharing scheme. See the [Documentation](https://homes.esat.kuleuven.be/~nsmart/SCALE/Documentation-SCALE.pdf), section 3.3.2.
+
 ## Usability
 
 This framework has extremely extended documentation in their repository (download it and `make docs`). It's extremely in-depth and covers a lot of ground. Worth several reads, plus re-reading any time you have a question. 

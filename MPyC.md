@@ -5,6 +5,9 @@ Communication channels use SSL.
 
 It has extensive support for arithmetic operations and also provides a secure list type.
 
+### New evaluation criteria
+Threshold: MPyC uses protocols based on Shamir secret sharing. The sharing interface lets users directly specify the desired threshold. See [documentation](https://lschoe.github.io/mpyc/mpyc.thresha.html), including the `random_split` function.
+
 ## Usability
 MPyC is definitely beginner-friendly. It's easy to prototype and run MPC operations with just a little Python and asynch experience. 
 

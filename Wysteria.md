@@ -23,6 +23,9 @@ Circuits are not generated "on-the-fly", but if there are multiple secure blocks
 
 The Choi library doesn't appear to encrypt communication channels.
 
+### New evaluation criteria
+Threshold: Wysteria uses a basic GMW implementation that uses additive sharing over booleans. See [Choi et al.](https://eprint.iacr.org/2011/257.pdf), Section 2.1 for details.
+
 ## Sample Programs
 
 ### Multiply 3 Numbers

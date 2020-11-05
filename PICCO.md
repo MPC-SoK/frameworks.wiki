@@ -1,6 +1,9 @@
 ## What is it?
 PICCO is a framework for secure computation with an arbitrary number of parties. It converts an extension of C to native C code, which is compiled and executed by _n_ servers to run a secure computation. It's geared towards cloud computation and separates participants into three groups: input providers, computation servers, and output receivers. 
 
+### New evaluation criteria
+Threshold: PICCO uses Shamir sharing by default. I'm not sure what the default threshold settings are, but it would only require an update to the I/O module, and no changes to the protocol itself, to support threshold outputs.
+
 ## Usability
 Compile setup isn't exactly correct. We had to remove boost dependency from `picco/compute/objects.mk` (see `picco.patch`).
 

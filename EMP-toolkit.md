@@ -10,6 +10,10 @@ The library also includes an oblivious transfer implementation.
 
 Shares can optionally be XOR, but they're something else by default.
 
+### New evaluation criteria
+Threshold: This only applies to the multiparty framework (`agmpc`). The garbled circuit output labels are represented as secret shares among the garbling parties. The current default behavior returns all the final output shares to one output party, but could easily update to pass the shares to a threshold number of parties.
+I'm not sure what sharing scheme is used, though.
+
 ## Usability
 The framework comes with installation scripts that we mostly used as-is. We weren't able to compile on OSX, but it worked fine on Ubuntu.
 

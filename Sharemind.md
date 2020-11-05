@@ -7,6 +7,9 @@ The academic version we've received has extended documentation (link below). The
 
 The current setup is compatible with the open source 2017.12 release (we had new linking errors with 2018.06) and the 2018.03 academic license release (2018.06 changes client code formatting to some degree).
 
+### New evaluation criteria
+Threshold: Most Sharemind papers ([BNTW'10], Section 1; [Jaak's thesis], Section 2.1.5) refer to a 3-of-3 additive sharing scheme. I'm not sure if this is still the case in the implementation, but I suspect it is. The earliest papers [BLW'08] reference threshold schemes, but I don't think they were implemented.
+
 ## Usability
 Requires an academic/enterprise license to get access. 
 
@@ -34,5 +37,6 @@ Implemented.
 
 ## Links
 [Jaak's thesis](http://dspace.ut.ee/handle/10062/56298)  
-[Sharemind paper](https://eprint.iacr.org/2008/289.pdf)  
+[BLW'08](https://eprint.iacr.org/2008/289.pdf): original Sharemind paper
 [online docs](http://sharemind-sdk.github.io/stdlib/reference/pages.html)
+[BNTW'10](https://cyber.ee/research/reports/T-4-10-Improved-protocols-for-the-Sharemind-virtual-machine.pdf): Improved protocols for the Sharemind virtual machine. Bogdanov, Niitsoo, Toft, and Willemson.

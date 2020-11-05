@@ -1,19 +1,22 @@
-Welcome! This wiki is a research artifact that accompanies the paper [SoK: General-Purpose Compilers for Secure Multi-Party Computation](http://marcellahastings.com/static/mpcsok.pdf). It contains additional notes and commentary on the compilers studied in this repository. These include
+Welcome! This wiki is a research artifact that accompanies the paper [SoK: General-Purpose Compilers for Secure Multi-Party Computation](http://marcellahastings.com/static/mpcsok.pdf). It contains additional notes and commentary on the compilers studied in this repository. These include (alphabetically)
 
-- [[Wysteria|Wysteria]]
-- [[Frigate|Frigate]]
-- [[JIFF|JIFF]]
-- [[CBMC-GC|CBMC-GC]]
-- [[ABY|ABY]]
-- MP-SPDZ
-- [[MPyC|MPyC]]
+- [[ABY]]
+- [[ABY3]]
+- [[CBMC-GC]]
 - [[EMP-toolkit|EMP toolkit]]
-- [[Sharemind|Sharemind]]
-- [[Obliv-C|Obliv-C]]
-- [[ObliVM|ObliVM]]
-- [[SCALE-MAMBA|SCALE-MAMBA]]
-- [[PICCO|PICCO]]
-- [[TinyGarble|TinyGarble]]
+- [[FRESCO]]
+- [[Frigate]]
+- [[JIFF]]
+- [[MOTION-HyCC|HyCC]]
+- [[MP-SPDZ]]
+- [[MPyC]]
+- [[Obliv-C]]
+- [[ObliVM]]
+- [[PICCO]]
+- [[SCALE-MAMBA]]
+- [[Sharemind]]
+- [[TinyGarble]]
+- [[Wysteria]]
 
 If your project is not included here and you would like it to be, please peruse the [[Inclusion Criteria|Inclusion Criteria]]. If your work meets the criteria, please take the action items we list there.
 
@@ -31,38 +34,43 @@ In the paper, we define a set of criteria to compare the frameworks. This page c
 The protocol families include Garbled Circuits (GC), Multi-party Circuit-based protocols (MC), and Hybrid protocols.
 Threat models are semi-honest, where all parties execute the computation correctly but will try to learn additional information, and malicious, where parties may deviate from the protocol. In all cases, security against a malicious adversary is with abort: a malicious party cannot force an incorrect answer, but can prevent an answer altogether. Some protocols support a dishonest majority, but this is irrelevant for a 2-party protocol. Information-theoretically secure protocols do not rely on cryptographic security assumptions.
 
-SH: Semi-honest. Mal: Malicious (with abort). DH Maj: Dishonest majority. IT Sec: Information-theoretically secure.
+SH: Semi-honest. Mal: Malicious (with abort). DH Maj: Dishonest majority. IT Sec: Information-theoretically secure. Thr: Threshold (see below)
 
-| | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec
-|---|---|---|---|---|---|---|---
-EMP-toolkit | GC | 2 | Y | Y | Y | - | N
-EMP-tool agmpc | GC | 2+ | N | Y | Y | Y | N
-Obliv-C     | GC | 2 | Y | Y | N | - | N
-ObliVM      | GC | 2 | Y | Y | N | - | N
-TinyGarble  | GC | 2 | N | Y | N | - | N
-Wysteria    | MC | 2+| Y | Y | N | N | N
-ABY     | GC, MC | 2 | Y | Y | N | - | N
-SCALE-MAMBA | Hybrid | 2+ | Y | Y | Y | Y | N
-Sharemind   | Hybrid | 3 | Y | Y | N | N | Y
-PICCO       | Hybrid | 3+ | Y | Y | N | N | N
-Frigate     | - | 2+ | N | - | - | - | -
-CBMC-GC     | - | 2+ | N | - | - | - | -|
-|---|---|---|---|---|---|---|---
-MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P
-MPyC        | MC | 1+ | Y | Y | N | N | P |
+| | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec | Thr
+|---|---|---|---|---|---|---|---|---
+EMP-toolkit | GC | 2 | Y | Y | Y | - | N | -
+EMP-tool agmpc | GC | 2+ | N | Y | Y | Y | N | P
+Obliv-C     | GC | 2 | Y | Y | N | - | N | -
+ObliVM      | GC | 2 | Y | Y | N | - | N | -
+TinyGarble  | GC | 2 | N | Y | N | - | N | -
+Wysteria    | MC | 2+| Y | Y | N | N | N | N
+ABY     | GC, MC | 2 | Y | Y | N | - | N | -
+SCALE-MAMBA | Hybrid | 2+ | Y | Y | Y | Y | N | Y
+Sharemind   | Hybrid | 3 | Y | Y | N | N | Y | N
+PICCO       | Hybrid | 3+ | Y | Y | N | N | N | Y
+Frigate     | - | 2+ | N | - | - | - | - | -
+CBMC-GC     | - | 2+ | N | - | - | - | - | -
+|---|---|---|---|---|---|---|---|---
+MP-SPDZ	    | GC, MC, Hybrid | 2+ | P | Y | Y | Y | P | Y
+MPyC        | MC | 1+ | Y | Y | N | N | P | Y
 
 There are several frameworks that we wish to add to the repository. We'll record some basic features here. We encourage anyone with knowledge of these tools to consider submitting a pull request with sample programs and other tables to this repository.
 
 I've started adding some of these---check out the branches on the main repo to see how far I've gotten. JIFF is added to the codebase but not to these tables.
 
-| | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec
-|---|---|---|---|---|---|---|---
-[ABY^3](https://eprint.iacr.org/2018/403.pdf) | GC,MC | 3 | Y | Y | Y | N | N 
-EzPC | Hybrid | 2 | | Y | N | - | N
-[HyCC](https://gitlab.com/securityengineering/HyCC) | Hybrid (GC,MC) | 2 | | Y | N | - | N
-FRESCO | |
-[swanky](https://github.com/GaloisInc/swanky) | |
-JIFF | |
+| | Protocol family | Parties | Mixed-mode | SH | Mal | DH Maj | IT Sec | Thr
+|---|---|---|---|---|---|---|---|---
+[ABY^3](https://eprint.iacr.org/2018/403.pdf) | GC,MC | 3 | Y | Y | Y | N | N | Y
+EzPC | Hybrid | 2 | | Y | N | - | N | -
+MOTION-[HyCC](https://gitlab.com/securityengineering/HyCC) | Hybrid (GC,MC) | 2 | | Y | N | - | N | N
+FRESCO | | | | | | | | N
+[swanky](https://github.com/GaloisInc/swanky) | | | | | | | | -
+JIFF | | | | | | | | Y
+
+### New evaluation criteria
+These were not included in the paper. Details on individual frameworks are in the wiki pages.
+
+- **Threshold**: indicates whether the protocol supports reconstruction of outputs with at least k-of-n participants collaborating. This is different from a threshold adversary model, which prevents an adversary who has corrupted up to k' parties from learning anything about the inputs (but may prevent honest parties from receiving output). This is not applicable for 2-party frameworks.
 
 ##  Documentation
 Example code is code that demonstrates end-to-end execution of a computation. Partial support means we needed additional files or tools to run examples.
