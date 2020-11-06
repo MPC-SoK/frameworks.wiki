@@ -1,22 +1,4 @@
-Welcome! This wiki is a research artifact that accompanies the paper [SoK: General-Purpose Compilers for Secure Multi-Party Computation](http://marcellahastings.com/static/mpcsok.pdf). It contains additional notes and commentary on the compilers studied in this repository. These include (alphabetically)
-
-- [[ABY]]
-- [[ABY3]]
-- [[CBMC-GC]]
-- [[EMP-toolkit|EMP toolkit]]
-- [[FRESCO]]
-- [[Frigate]]
-- [[JIFF]]
-- [[MOTION-HyCC|HyCC]]
-- [[MP-SPDZ]]
-- [[MPyC]]
-- [[Obliv-C]]
-- [[ObliVM]]
-- [[PICCO]]
-- [[SCALE-MAMBA]]
-- [[Sharemind]]
-- [[TinyGarble]]
-- [[Wysteria]]
+Welcome! This wiki is a research artifact that accompanies the paper [SoK: General-Purpose Compilers for Secure Multi-Party Computation](http://marcellahastings.com/static/mpcsok.pdf). It contains additional notes and commentary on the frameworks we studied in the original paper as well as more recent ones. 
 
 If your project is not included here and you would like it to be, please peruse the [[Inclusion Criteria|Inclusion Criteria]]. If your work meets the criteria, please take the action items we list there.
 
@@ -27,7 +9,7 @@ In the paper, we define a set of criteria to compare the frameworks. This page c
 
 - Y: yes, supported
 - N: no, not supported
-- P: partially supported, see paper
+- P: partially supported, see paper or wiki page
 - -: not applicable
 
 ## Basic Features
